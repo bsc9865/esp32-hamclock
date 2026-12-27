@@ -4,6 +4,11 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ## [Unreleased]
+
+## [0.18.1] - 2026-12-27
+### Behoben
+- Ausbreitung: Die Zeile mit den nächsten Ionosonden brach in eine zweite Zeile um und überlagerte den Hinweistext; sie bleibt jetzt einzeilig und wird bei Bedarf mit „…“ gekürzt
+
 ### Geändert
 - Diagnose: `POST /open` öffnet jetzt jede Seite (`home`, Reiter `dx`/`act`/`sat`/`sun`, `satdetail`, `prop`, `spacewx`, `weather`, `map`) und schließt vorher die übrigen, z. B. für Screenshots
 

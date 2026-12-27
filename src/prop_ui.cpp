@@ -210,12 +210,13 @@ void prop_ui_open() {
 
   l_info = mk_label(scr, 12, 414, &lv_font_montserrat_14, C_TEXT);
   l_near = mk_label(scr, 12, 434, &lv_font_montserrat_12, C_DIM);
-  lv_obj_set_width(l_near, 776);
+  lv_obj_set_size(l_near, 776, 16);   // feste Hoehe: einzeilig, sonst bricht LONG_DOT um
   lv_label_set_long_mode(l_near, LV_LABEL_LONG_DOT);
   lv_obj_t *hint = mk_label(scr, 12, 454, &lv_font_montserrat_12, C_DIM,
                             "Gruen = offen, Gelb = knapp, Grau = zu.  Grobe Schaetzung aus Ionosonden + Tagesgang "
                             "(mittl. Fehler ca. 4 MHz), kein VOACAP.");
-  lv_obj_set_width(hint, 776);
+  lv_obj_set_size(hint, 776, 16);
+  lv_label_set_long_mode(hint, LV_LABEL_LONG_DOT);
 
   lv_scr_load(scr);
   refresh();
