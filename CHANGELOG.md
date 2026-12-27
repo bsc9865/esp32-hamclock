@@ -4,6 +4,8 @@ Alle wichtigen Änderungen an diesem Projekt. Format nach [Keep a Changelog](htt
 Versionierung nach [SemVer](https://semver.org/lang/de/).
 
 ## [Unreleased]
+### Geändert
+- Diagnose: `POST /open` öffnet jetzt jede Seite (`home`, Reiter `dx`/`act`/`sat`/`sun`, `satdetail`, `prop`, `spacewx`, `weather`, `map`) und schließt vorher die übrigen, z. B. für Screenshots
 
 ## [0.18.0] - 2026-11-08
 ### Geändert

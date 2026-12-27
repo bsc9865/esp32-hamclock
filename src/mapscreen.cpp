@@ -508,3 +508,7 @@ void mapscreen_open() {
   render();
   timer = lv_timer_create(periodic, 1000, nullptr);
 }
+
+void mapscreen_close() {
+  if (scr) on_back(nullptr);
+}

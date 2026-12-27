@@ -297,3 +297,7 @@ void spacewx_ui_open() {
   timer = lv_timer_create(tick, 2000, nullptr);
   tick(nullptr);
 }
+
+void spacewx_ui_close() {
+  if (scr) on_back(nullptr);
+}

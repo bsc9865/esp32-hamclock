@@ -11,6 +11,11 @@
 #include "board_pins.h"
 #include "weather_ui.h"
 #include "mapscreen.h"
+#include "prop_ui.h"
+#include "spacewx_ui.h"
+#include "satdetail.h"
+#include "sats.h"
+#include "ui.h"
 #include <atomic>
 
 static WebServer *srv;
@@ -278,18 +283,36 @@ static void handle_screenshot() {
 }
 
 // Seite am Geraet oeffnen (LVGL nur aus loop(), daher nur vormerken)
-static std::atomic<int> open_req{0};   // 1 = Wetter, 2 = Vollbild-Karte
+static const char *const open_pages[] = {"home", "dx", "act", "sat", "sun", "satdetail",
+                                         "prop", "spacewx", "weather", "map"};
+static constexpr int N_OPEN = sizeof open_pages / sizeof open_pages[0];
+static std::atomic<int> open_req{-1};   // Index in open_pages, -1 = nichts
 
 void webconfig_poll_ui() {
-  int r = open_req.exchange(0);
-  if (r == 1) weather_ui_open();
-  else if (r == 2) mapscreen_open();
+  int r = open_req.exchange(-1);
+  if (r < 0 || r >= N_OPEN) return;
+  // alle anderen Unterseiten schliessen, die gewuenschte bleibt offen bzw. wird geoeffnet
+  if (r != 5) satdetail_close();
+  if (r != 6) prop_ui_close();
+  if (r != 7) spacewx_ui_close();
+  if (r != 8) weather_ui_close();
+  if (r != 9) mapscreen_close();
+  if (r >= 1 && r <= 4) ui_select_tab(r - 1);
+  else if (r == 5) {
+    int fav[SAT_MAX_FAV];
+    if (sats_favorites(fav, SAT_MAX_FAV) > 0) satdetail_open(fav[0]);
+  }
+  else if (r == 6) prop_ui_open();
+  else if (r == 7) spacewx_ui_open();
+  else if (r == 8) weather_ui_open();
+  else if (r == 9) mapscreen_open();
 }
 
 static void handle_open() {
   String pg = srv->arg("page");
-  int r = pg == "weather" ? 1 : (pg == "map" ? 2 : 0);
-  if (!r) { srv->send(400, "text/plain", "page=weather|map"); return; }
+  int r = -1;
+  for (int i = 0; i < N_OPEN; i++) if (pg == open_pages[i]) r = i;
+  if (r < 0) { srv->send(400, "text/plain", "page=home|dx|act|sat|sun|satdetail|prop|spacewx|weather|map"); return; }
   open_req = r;
   srv->send(200, "text/plain", "ok\n");
 }

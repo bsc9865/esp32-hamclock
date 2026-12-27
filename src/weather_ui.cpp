@@ -391,3 +391,7 @@ void weather_ui_open() {
   refresh();
   timer = lv_timer_create(tick, 2000, nullptr);
 }
+
+void weather_ui_close() {
+  if (scr) on_back(nullptr);
+}

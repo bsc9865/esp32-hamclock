@@ -199,6 +199,10 @@ static void select_tab(int i) {
   }
 }
 
+void ui_select_tab(int i) {
+  if (i >= 0 && i < TABS && tab_pane[i]) select_tab(i);
+}
+
 static void tab_clicked(lv_event_t *e) { select_tab((int)(intptr_t)lv_event_get_user_data(e)); }
 
 static void build_info(lv_obj_t *scr) {

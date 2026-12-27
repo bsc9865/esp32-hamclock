@@ -318,3 +318,7 @@ void satdetail_open(int norad) {
   lv_scr_load(scr);
   timer = lv_timer_create([](lv_timer_t *) { update(); }, 250, nullptr);
 }
+
+void satdetail_close() {
+  if (scr) on_back(nullptr);
+}
